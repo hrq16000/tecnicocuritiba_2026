@@ -50,6 +50,44 @@ const Index = () => {
     return () => window.clearTimeout(id);
   }, []);
 
+  // Progressive scroll reveal: only below-fold secondary content is animated.
+  // Critical hero copy/CTA remains visible immediately; reduced-motion and
+  // browsers without IntersectionObserver keep the complete static content.
+  useEffect(() => {
+    if (
+      typeof window.matchMedia !== "function" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      typeof IntersectionObserver === "undefined"
+    ) return;
+
+    const root = document.getElementById("main-content");
+    if (!root) return;
+
+    const targets = Array.from(root.querySelectorAll<HTMLElement>("[data-home-reveal]"))
+      .filter((target) => target.getBoundingClientRect().top >= window.innerHeight * 0.9);
+    if (!targets.length) return;
+
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("anim-visible");
+        currentObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -8% 0px" });
+
+    targets.forEach((target) => {
+      target.classList.add("anim-fade-up", "anim-ready");
+      observer.observe(target);
+    });
+
+    return () => {
+      observer.disconnect();
+      targets.forEach((target) => {
+        target.classList.remove("anim-fade-up", "anim-ready", "anim-visible");
+      });
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-background">
       <JsonLdSchema />
