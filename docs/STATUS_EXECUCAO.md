@@ -33,3 +33,18 @@
 - Não declarar publicação ou homologação com base em commit, CI ou documentação isoladamente.
 
 **Estado:** R1 em andamento na branch; sem PR criada ainda, sem merge, sem preview e sem publicação. Próxima micro-rodada: abrir PR Draft e homologar o delta focal.
+
+
+## Atualização pós-merge — PR #23 (30/11/2026)
+
+- **PR #23 — progressive motion na descoberta de problemas:** MERGED.
+- Merge commit / novo HEAD de `main`: `4d887ea53bd83e948842e49397df9c4ea4eb2cc8`.
+- HEAD validado antes do merge: `0b5d0b8de9ca78be7983c88b2a5a072cea8b6077`.
+- CI pré-merge aprovado: Build, E2E, Lighthouse desktop/mobile, Lighthouse heavy posts, performance local, a11y, JSON-LD, imagens, Security/secret scan, GA4/UTMs e gates de integridade.
+- PR passou de Draft para Ready após todos os checks aplicáveis. Jobs externos de indexação/publicação ficaram SKIPPED por serem efeitos manuais de release.
+- **Pós-merge:** os workflows da main foram disparados no merge SHA e estavam em andamento na última consulta: CI `46497412040`, Lighthouse Production `46497411963`, Security `46497412075`, Internal links `46497412116`. Confirmar conclusão antes de qualquer release.
+- **Publicação não executada:** o workflow exige dispatch manual com `production_release_confirmed=true` e a variável de proprietário `TECNICOCURITIBA_PRODUCTION_RELEASE_CONFIRMED_20261125=true`. Não contornar nem alterar esse gate. A publicação e smoke do domínio `https://tecnicocuritiba.com.br` continuam pendentes.
+- **R1 Home:** primeira micro-rodada integrada; permanecem pendentes a conferência visual manual 390/768/1440 no host autorizado e a evolução das demais seções. Fallback sem JS/IntersectionObserver e `prefers-reduced-motion` preservados.
+- **Próximo passo:** concluir os quatro workflows pós-merge; conferir produção atual e fluxo Lovable/host autorizado sem publicar automaticamente; depois iniciar a próxima micro-rodada R1 em outra seção da Home, sem alterar o que já foi integrado.
+
+**Estado executivo:** R1 micro-rodada 1 integrada à main; CI pré-merge aprovado; CI pós-merge em andamento; publicação não executada; R1 Home global e R2–R5 ainda pendentes.
