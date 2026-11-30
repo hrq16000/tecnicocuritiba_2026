@@ -21,7 +21,7 @@ export const ProblemSignals = ({
   signals = HOME_SIGNALS,
   className = "",
 }: { title?: string; signals?: Signal[]; className?: string }) => (
-  <section className={`py-8 ${className}`} aria-labelledby="sintomas-heading">
+  <section data-home-reveal className={`py-8 ${className}`} aria-labelledby="sintomas-heading">
     <div className="container mx-auto">
       <div className="mx-auto max-w-4xl">
         <h2 id="sintomas-heading" className="text-xl font-bold text-foreground sm:text-2xl">
@@ -35,7 +35,7 @@ export const ProblemSignals = ({
             <li key={s.to}>
               <a
                 href={s.to}
-                className="flex min-h-12 items-center gap-2 rounded-lg border border-dashed border-border bg-card/50 px-3 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="hover-soft flex min-h-12 items-center gap-2 rounded-lg border border-dashed border-border bg-card/50 px-3 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <Activity className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                 {s.label}
