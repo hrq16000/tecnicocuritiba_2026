@@ -78,4 +78,11 @@ Concluir a Home como primeira superfície visual, sem limitar a evolução a ela
 - **Arquivos runtime:** `src/pages/Index.tsx` e `src/components/ProblemSignals.tsx`. Commits: `dbc00cf93ec4ab24bb7622e70ae1d992e9e58d76`, `a91d863111a4e05713cfbad12813bc72998347a1`.
 - **Recursos existentes efetivamente reutilizados:** IntersectionObserver nativo, tokens de easing, sistema CSS de scroll reveal e `hover-soft`. Reanimate continua como referência metodológica, não como dependência.
 - **Não concluído:** R1 da Home completa. Ainda faltam coreografia de demais seções, auditoria das 56 keyframes/blur, revisão de mídia e validação responsiva/teclado. R2–R5 não iniciadas.
-- **Gate:** CI da PR ainda pendente; não houve preview, integração na main ou publicação. Próximo passo é aguardar o CI, verificar 390/768/1440, teclado e reduced-motion em preview autorizado; não declarar homologação apenas pelo build.
+- **Gate:** CI pré-merge da PR #23 aprovado integralmente (Build, E2E, Lighthouse, Lighthouse heavy posts, performance local, a11y, JSON-LD, imagens, segurança e GA4/UTMs). PR #23 integrada à main no merge SHA `4d887ea53bd83e948842e49397df9c4ea4eb2cc8`. Workflows pós-merge ainda em execução; publicação e QA visual manual no host autorizado permanecem pendentes.
+
+
+### Estado de integração — 30/11/2026
+- PR #23 integrada à `main`, SHA `4d887ea53bd83e948842e49397df9c4ea4eb2cc8`. O delta da primeira micro-rodada R1 já não está isolado em branch.
+- CI pré-merge aprovado; workflows pós-merge ainda em execução na última consulta. Não confundir com publicação.
+- O release permanece protegido por dispatch manual e confirmação do proprietário; não executar sem confirmação e sem verificar host/rollback.
+- R1 continua parcial: a Home inteira e as superfícies R2–R5 ainda precisam de evolução progressiva.
