@@ -68,3 +68,14 @@ Esta diretriz não autoriza mudanças de banco, pagamentos, DNS, segredos, infra
 ## 6. Primeiro checkpoint
 
 Concluir a Home como primeira superfície visual, sem limitar a evolução a ela. Depois avançar R2–R5, reaproveitando os recursos e decisões da própria aplicação. Manter o histórico cumulativo para que outros chats e agentes continuem sem reiniciar trabalho.
+
+
+## R1 — primeira micro-rodada de motion contextual (30/11/2026)
+
+- **Implementado na branch** `feat/tc-r1-home-reveal-20261130`: a área de descoberta de sintomas recebe scroll reveal progressivo usando as classes já existentes `anim-fade-up`, `anim-ready` e `anim-visible`; os links de sintomas reaproveitam `hover-soft` para elevação e feedback.
+- O observer é local à Home, observa apenas `[data-home-reveal]` abaixo da primeira dobra e revela uma única vez. Hero, H1 e CTA principal permanecem visíveis imediatamente; não há ocultação de conteúdo crítico.
+- **Fallback:** sem JavaScript, sem IntersectionObserver ou com `prefers-reduced-motion: reduce`, o conteúdo permanece visível e estático. Nenhuma biblioteca, dependência, keyframe novo ou script externo foi instalado.
+- **Arquivos runtime:** `src/pages/Index.tsx` e `src/components/ProblemSignals.tsx`. Commits: `dbc00cf93ec4ab24bb7622e70ae1d992e9e58d76`, `a91d863111a4e05713cfbad12813bc72998347a1`.
+- **Recursos existentes efetivamente reutilizados:** IntersectionObserver nativo, tokens de easing, sistema CSS de scroll reveal e `hover-soft`. Reanimate continua como referência metodológica, não como dependência.
+- **Não concluído:** R1 da Home completa. Ainda faltam coreografia de demais seções, auditoria das 56 keyframes/blur, revisão de mídia e validação responsiva/teclado. R2–R5 não iniciadas.
+- **Gate:** CI da PR ainda pendente; não houve preview, integração na main ou publicação. Próximo passo é aguardar o CI, verificar 390/768/1440, teclado e reduced-motion em preview autorizado; não declarar homologação apenas pelo build.
