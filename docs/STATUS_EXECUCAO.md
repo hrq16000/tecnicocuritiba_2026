@@ -1,6 +1,6 @@
 # Técnico Curitiba 2026 — status de execução
 
-**Atualizado:** 30/11/2026  
+**Atualizado:** 10/12/2026  
 **Repositório oficial:** `hrq16000/tecnicocuritiba_2026`  
 **Branch oficial:** `main`  
 **HEAD main de partida:** `e5cd7b782b6e31e09cc52478f161f1819bfe1f5d`
@@ -48,3 +48,28 @@
 - **Próximo passo:** concluir os quatro workflows pós-merge; conferir produção atual e fluxo Lovable/host autorizado sem publicar automaticamente; depois iniciar a próxima micro-rodada R1 em outra seção da Home, sem alterar o que já foi integrado.
 
 **Estado executivo:** R1 micro-rodada 1 integrada à main; CI pré-merge aprovado; CI pós-merge em andamento; publicação não executada; R1 Home global e R2–R5 ainda pendentes.
+
+
+## Atualização — TC-FILA-ZERO-R1 (10/12/2026)
+
+**Mandato operacional:** [issue #33 — TC-FILA-ZERO-R1](https://github.com/hrq16000/tecnicocuritiba_2026/issues/33). Aguardando retomada; esta atualização documental não autoriza implementação ou publicação.
+
+**Baseline inspecionada:** main `34ef1bb6d33b3e1f6a341c8b99d89e6f37ff5aba`, sem PR aberta na consulta. Os registros acima são históricos; este checkpoint os sucede.
+
+- Rodadas 2.9/3.1 preservadas nos comentários [7152959318](https://github.com/hrq16000/tecnicocuritiba_2026/pull/10#issuecomment-7152959318) e [7154291314](https://github.com/hrq16000/tecnicocuritiba_2026/pull/10#issuecomment-7154291314). #10 integrada em `b131f7d68c8f650986003e869f37bd30961290b2`, HEAD final `40cd186fa84423cf5cfd360f901cb60d6bfae8b7`; #11/#13 fechadas sem merge, reconciliação de deltas registrada. Run final [45741958795](https://github.com/hrq16000/tecnicocuritiba_2026/actions/runs/45741958795): E2E direcionado e FAQ aprovados. Não retomar o HEAD antigo.
+- #23 integrada; três workflows no merge SHA cancelados, Lighthouse Production aprovado. No HEAD inspecionado, os quatro runs substitutos 46497521008 (CI), 46497521083 (Security), 46497521004 (Internal links), 46497521058 (Lighthouse Production) concluíram com success. Ações externas de release/indexação skipped.
+- **Segurança residual:** log do job 142126305186 em 30/11 registra 51 High, exit 1 e enforcement skipped; Gitleaks current tree 0. Auditar novamente antes de fixar a contagem corrente; corrigir dependências e lockfile, não só o relatório.
+- **SEO produção:** 13 issues abertas (#14, #17, #20, #21, #24–#32). Run [48440811348](https://github.com/hrq16000/tecnicocuritiba_2026/actions/runs/48440811348), job 148791677275, timeout 15000ms em scripts/validate-jsonld.mjs:89. A falha interrompeu a auditoria de 27 rotas; não comprova 27 schemas inválidos.
+- **Produção:** hospedagem oficial, SHA publicado, rollback e smoke não comprovados. Manter gate manual e autorização do proprietário.
+- **Evolução Viva 360°:** primeira micro-rodada R1 integrada; restante da R1 e R2–R5 ainda pendentes.
+
+### Retomada — cinco frentes
+- [ ] F1: governança, reconciliação e evidências.
+- [ ] F2: segurança, audit atualizado, zero High/Critical e gate bloqueante.
+- [ ] F3: diagnóstico causal do JSON-LD público, validação 27/27 e reconciliação das 13 issues.
+- [ ] F4: comprovação de host oficial, release, SHA e rollback.
+- [ ] F5: homologação integral, visual 390/768/1440 e funcional (triagem, pop-up, funil, WhatsApp, SEO).
+
+Critérios e restrições completos na issue #33. Não reabrir entregas aprovadas sem regressão comprovada; não usar Lovable Max, banco ou credenciais, não reduzir gates, não reescrever histórico e não publicar automaticamente.
+
+**Estado executivo:** integração histórica concluída; fila residual aberta; NO-GO para nova release até saneamento e comprovação. O commit deste registro é exclusivamente documental; os resultados acima pertencem ao HEAD inspecionado e não constituem homologação de commits posteriores.
