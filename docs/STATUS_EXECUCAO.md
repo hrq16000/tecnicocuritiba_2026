@@ -3,7 +3,8 @@
 **Atualizado:** 15/12/2026  
 **Repositório oficial:** `hrq16000/tecnicocuritiba_2026`  
 **Branch oficial:** `main`  
-**HEAD main de referência atual (15/12/2026):** `119b3120b94b0858f1bec831a89c2da3a28e9a2c`  
+**HEAD main de referência atual (após checkpoint documental):** `65fe76dd39b55b00dab97aa14ca4af1644b0f68d`  
+**HEAD main auditado antes deste checkpoint:** `119b3120b94b0858f1bec831a89c2da3a28e9a2c`  
 **HEAD main de partida histórico:** `e5cd7b782b6e31e09cc52478f161f1819bfe1f5d`
 
 ## Feito / evidências
