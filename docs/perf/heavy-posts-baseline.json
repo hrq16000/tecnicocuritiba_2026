@@ -1,0 +1,122 @@
+{
+  "computador-reiniciando-sozinho-curitiba": {
+    "mobile": {
+      "lcp": 6829.48,
+      "bytes": 931714,
+      "score": 0.67
+    },
+    "desktop": {
+      "lcp": 1426.9690000000003,
+      "bytes": 979433,
+      "score": 0.94
+    }
+  },
+  "alto-falante-queimado-curitiba": {
+    "mobile": {
+      "lcp": 6575.521499999999,
+      "bytes": 931540,
+      "score": 0.68
+    },
+    "desktop": {
+      "lcp": 1485.5339999999999,
+      "bytes": 980677,
+      "score": 0.91
+    }
+  },
+  "por-que-conserto-placa-mae-custa-caro-curitiba": {
+    "mobile": {
+      "lcp": 6731.198999999999,
+      "bytes": 942874,
+      "score": 0.68
+    },
+    "desktop": {
+      "lcp": 1478.7949999999996,
+      "bytes": 979480,
+      "score": 0.94
+    }
+  },
+  "tv-listras-horizontais-verticais-conserto-curitiba": {
+    "mobile": {
+      "lcp": 6513.91,
+      "bytes": 942805,
+      "score": 0.7
+    },
+    "desktop": {
+      "lcp": 1460.932,
+      "bytes": 979398,
+      "score": 0.95
+    }
+  },
+  "listras-tela-celular-apos-atualizacao-curitiba": {
+    "mobile": {
+      "lcp": 6700.346,
+      "bytes": 941626,
+      "score": 0.65
+    },
+    "desktop": {
+      "lcp": 1462.585,
+      "bytes": 979254,
+      "score": 0.94
+    }
+  },
+  "conserto-computador-domicilio-curitiba": {
+    "mobile": {
+      "lcp": 6889.145499999999,
+      "bytes": 941572,
+      "score": 0.67
+    },
+    "desktop": {
+      "lcp": 1462.6390000000001,
+      "bytes": 980513,
+      "score": 0.94
+    }
+  },
+  "impressora-erro-conexao-usb-wifi-curitiba": {
+    "mobile": {
+      "lcp": 7025.461000000001,
+      "bytes": 949454,
+      "score": 0.69
+    },
+    "desktop": {
+      "lcp": 1510.266,
+      "bytes": 949438,
+      "score": 0.94
+    }
+  },
+  "notebook-nao-conecta-bluetooth-curitiba": {
+    "mobile": {
+      "lcp": 6521.424499999999,
+      "bytes": 942980,
+      "score": 0.7
+    },
+    "desktop": {
+      "lcp": 1433.564,
+      "bytes": 942835,
+      "score": 0.94
+    }
+  },
+  "computador-desligando-apos-segundos-curitiba": {
+    "mobile": {
+      "lcp": 6903.508000000002,
+      "bytes": 942783,
+      "score": 0.72
+    },
+    "desktop": {
+      "lcp": 1445.2530000000002,
+      "bytes": 942922,
+      "score": 0.94
+    }
+  },
+  "computador-com-cheiro-de-queimado-curitiba": {
+    "mobile": {
+      "lcp": 6905.717,
+      "bytes": 942814,
+      "score": 0.71
+    },
+    "desktop": {
+      "lcp": 1443.6480000000001,
+      "bytes": 941599,
+      "score": 0.94
+    }
+  }
+}
