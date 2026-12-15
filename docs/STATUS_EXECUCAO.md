@@ -1,9 +1,10 @@
 # Técnico Curitiba 2026 — status de execução
 
-**Atualizado:** 10/12/2026  
+**Atualizado:** 15/12/2026  
 **Repositório oficial:** `hrq16000/tecnicocuritiba_2026`  
 **Branch oficial:** `main`  
-**HEAD main de partida:** `e5cd7b782b6e31e09cc52478f161f1819bfe1f5d`
+**HEAD main de referência atual (15/12/2026):** `119b3120b94b0858f1bec831a89c2da3a28e9a2c`  
+**HEAD main de partida histórico:** `e5cd7b782b6e31e09cc52478f161f1819bfe1f5d`
 
 ## Feito / evidências
 - PR #10 — Security: remover `.env` versionado — MERGED em `b131f7d68c8f650986003e869f37bd30961290b2`. O arquivo `.env` não existe na main atual.
@@ -73,3 +74,53 @@
 Critérios e restrições completos na issue #33. Não reabrir entregas aprovadas sem regressão comprovada; não usar Lovable Max, banco ou credenciais, não reduzir gates, não reescrever histórico e não publicar automaticamente.
 
 **Estado executivo:** integração histórica concluída; fila residual aberta; NO-GO para nova release até saneamento e comprovação. O commit deste registro é exclusivamente documental; os resultados acima pertencem ao HEAD inspecionado e não constituem homologação de commits posteriores.
+
+
+## Atualização — retomada pós-merge da PR #10 e TC-FILA-ZERO-R1 (15/12/2026)
+
+### 1. Baseline Git reconciliada
+
+- **MAIN atual consultada:** `119b3120b94b0858f1bec831a89c2da3a28e9a2c`.
+- A comparação de `b131f7d68c8f650986003e869f37bd30961290b2...main` confirma que a MAIN contém o merge da PR #10 e está 15 commits à frente, sem divergência para trás.
+- **PR #10:** fechada e MERGED. Branch `security/remove-versioned-env-20260929`; HEAD final `40cd186fa84423cf5cfd360f901cb60d6bfae8b7`; merge commit `b131f7d68c8f650986003e869f37bd30961290b2`. Não reabrir nem reaplicar.
+- O último commit da PR, `40cd186`, corrigiu a sequência do E2E da seção “Como funciona”: o teste agora ativa primeiro o limite lazy externo da Home e só então procura o placeholder interno. A causa era o componente interno ainda não existir no DOM antes da montagem do contêiner pai.
+- O tree testado pelo CI (`c191243f040d897258a13c57d9b5f81958866ebd`) coincide com o tree do merge commit da PR #10.
+- **Run final da PR #10:** [45741958795](https://github.com/hrq16000/tecnicocuritiba_2026/actions/runs/45741958795) — conclusão `success`. E2E: **336 testes, 334 passed, 2 skipped, 0 failed**. Build, Lighthouse, Lighthouse heavy posts, JSON-LD audit local, GA4/UTMs, imagens, a11y, performance local, E2E e resumo da PR concluídos com sucesso. IndexNow e SEO deploy hook ficaram `skipped`, conforme o gate manual; isso não é evidência de publicação.
+- PR #11 e PR #13 continuam fechadas sem merge. Não reabrir sem demonstrar regressão ou delta não coberto.
+- **PR aberta não relacionada:** [#38 — atualização automática do baseline Lighthouse](https://github.com/hrq16000/tecnicocuritiba_2026/pull/38), branch `chore/lh-baseline-auto`, HEAD `288c450692d7c3529d12f3f641c1c6269ced53b2`, dois arquivos alterados. Preservar e não misturar com as frentes desta fila.
+
+### 2. Evidências atuais da MAIN e dos workflows agendados
+
+**Workflows de push no HEAD MAIN `119b3120` (10/12):**
+- CI [48597389969](https://github.com/hrq16000/tecnicocuritiba_2026/actions/runs/48597389969): success.
+- Security [48597389931](https://github.com/hrq16000/tecnicocuritiba_2026/actions/runs/48597389931): success.
+- Internal links [48597389889](https://github.com/hrq16000/tecnicocuritiba_2026/actions/runs/48597389889): success.
+- Lighthouse Production [48597389853](https://github.com/hrq16000/tecnicocuritiba_2026/actions/runs/48597389853): success.
+
+**Execuções agendadas mais recentes consultadas em 15/12:**
+- Security [49432503896](https://github.com/hrq16000/tecnicocuritiba_2026/actions/runs/49432503896): workflow success, mas o relatório não está limpo:
+  - Bun Audit: **57 vulnerabilidades — 1 critical e 56 high**.
+  - Gitleaks na árvore atual: **0 findings**.
+  - Semgrep: **5 findings blocking** da regra `react-dangerouslysetinnerhtml`, nos arquivos `src/components/CasosReaisSection.tsx`, `src/components/GeoSpecificFAQs.tsx`, `src/components/LocalFAQSection.tsx`, `src/pages/bairros/BairroTemplate.tsx` e `src/pages/cftv/CFTVCityTemplate.tsx`.
+  - O job terminou success, mas a etapa de enforcement do Bun Audit foi skipped nesta execução agendada; o relatório Semgrep ainda registrou os cinco achados. **Não classificar segurança como resolvida nem interpretar workflow verde como zero vulnerabilidades.** Os achados Semgrep exigem triagem da origem dos dados e da serialização JSON-LD/FAQ; não presumir XSS confirmado nem suprimir a regra sem evidência.
+- JSON-LD Rich Results [49192328808](https://github.com/hrq16000/tecnicocuritiba_2026/actions/runs/49192328808): failure no job `validate`. O log registra auditoria planejada de 27/27 rotas e `page.waitForFunction: Timeout 15000ms exceeded` em `scripts/validate-jsonld.mjs:89`. Isso comprova falha do mecanismo de espera/auditoria, **não** 27 schemas inválidos.
+- Sitemap health [49388175031](https://github.com/hrq16000/tecnicocuritiba_2026/actions/runs/49388175031): success.
+- Validação do pool de imagens do blog [49404544668](https://github.com/hrq16000/tecnicocuritiba_2026/actions/runs/49404544668): success.
+- O workflow diário de JSON-LD gerou alertas repetidos: issues [#34](https://github.com/hrq16000/tecnicocuritiba_2026/issues/34), [#35](https://github.com/hrq16000/tecnicocuritiba_2026/issues/35), [#36](https://github.com/hrq16000/tecnicocuritiba_2026/issues/36) e [#37](https://github.com/hrq16000/tecnicocuritiba_2026/issues/37). Consolidar a causa na issue-mestra #33; não criar outra issue diária manualmente nem fechar os alertas em massa sem reconciliação.
+
+### 3. Continuidade — ordem de execução
+
+A issue [#33 — TC-FILA-ZERO-R1](https://github.com/hrq16000/tecnicocuritiba_2026/issues/33) permanece aberta e é o ponto único de coordenação. O trabalho concluído na PR #10 não deve ser repetido.
+
+- [x] **F1 — Governança / reconciliação:** baseline atualizada; PR #10, merge SHA, run E2E, estado da MAIN, PR #38 e alertas agendados reconciliados neste checkpoint.
+- [ ] **F2 — Segurança (prioridade imediata):** mapear as 57 ocorrências Bun Audit por pacote, versão, severidade e dependência direta/transitiva; separar produção de desenvolvimento; planejar atualizações seletivas e revisar o lockfile. Corrigir e validar os cinco achados Semgrep nos contextos de JSON-LD/FAQ, verificando procedência dos dados e serialização segura. Não executar `bun audit fix --latest` indiscriminadamente, não reduzir severidade, não mascarar relatórios. Reexecutar frozen install, build, E2E e Security; critério: zero High/Critical confirmado e enforcement efetivamente bloqueante nos eventos aplicáveis.
+- [ ] **F3 — JSON-LD em produção:** reproduzir o timeout de 15 s; identificar a primeira rota e a condição exata de espera; comparar HTML HTTP inicial, hidratação/DOM e dados estruturados. Corrigir a causa sem apenas ampliar timeout ou enfraquecer o gate. Executar auditoria completa 27/27 e distinguir erro de carregamento de erro de schema. Reconciliar os alertas #14, #17, #20, #21, #24–#32 e #34–#37 após a causa ser resolvida.
+- [ ] **F4 — Produção e rollback:** identificar host/projeto efetivamente autorizado, vínculo domínio/repositório, SHA servido e release anterior; comprovar rollback. Os workflows de CI/Lighthouse não comprovam sozinhos o host nem o SHA publicado. Preservar o gate manual e não alterar DNS/infra.
+- [ ] **F5 — Homologação final:** depois dos bloqueios de segurança e JSON-LD, executar CI integral no candidato; homologar visual em 390/768/1440 e os fluxos de pop-up, triagem, funil, WhatsApp, FAQ, SEO, acessibilidade e performance. Fazer smoke de produção somente após autorização e identificação comprovada do SHA servido.
+
+### 4. Regras de retomada e estado de release
+
+- Executar F2 e F3 em micro-rodadas isoladas, com branches/PRs próprias e escopos sem sobreposição. Não modificar a PR #38 nem reaplicar o delta da PR #10.
+- Preservar os contratos e o histórico de Rodada 2.9/3.1, PRs #11/#13 fechadas sem merge e Evolução Viva 360° R1–R5. Não declarar fila zero apenas por ausência de PRs.
+- Não publicar, não disparar IndexNow/SEO deploy hook manualmente, não alterar DNS, banco ou credenciais. Manter o gate `production_release_confirmed=true` e a variável de confirmação do proprietário.
+- **Estado executivo em 15/12/2026: NO-GO para nova release.** PR #10 integrada e homologada no CI; segurança ainda apresenta vulnerabilidades/achados a triar; auditoria JSON-LD de produção continua falhando por timeout; host/SHA de produção e rollback ainda não comprovados. O checkpoint é documental e não autoriza publicação.
